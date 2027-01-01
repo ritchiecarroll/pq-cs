@@ -132,11 +132,11 @@ internal static partial Action watchCancel⁔(/*this*/ ж<conn> Ꮡcn, context.C
                         return;
                     }}
 
-                    Ꮡcn.Ꮡerr.set(ctx.Err());
+                    var evalᴛ1 = ctx.Err();
+                    Ꮡcn.Ꮡerr.set(evalᴛ1);
 
                     var (ctxCancel, cancel) = context.WithTimeout(context.Background(), watchCancelDialContextTimeout);
-                    var cancelʗ1 = cancel;
-                    defer(() => cancelʗ1(), ref ᒐ);
+                    defer(ᴛ0 => ᴛ0(), cancel, ref ᒐ);
 
                     _ = Ꮡcn.cancel(ctxCancel);
                     break;
@@ -151,7 +151,8 @@ internal static partial Action watchCancel⁔(/*this*/ ж<conn> Ꮡcn, context.C
                 var finishedᴛ4 = finishedʗ2.ᐸꟷ(new EmptyStruct(), ꓸꓸꓸ);
                 switch (select(ᐸꟷ(finishedᴛ3, ꓸꓸꓸ), finishedᴛ4)) {
                 case 0 when finishedᴛ3.ꟷᐳ(out _): {
-                    Ꮡcn.Ꮡerr.set(ctx.Err());
+                    var evalᴛ2 = ctx.Err();
+                    Ꮡcn.Ꮡerr.set(evalᴛ2);
                     _ = Ꮡcn.Close();
                     break;
                 }
@@ -242,10 +243,9 @@ internal static partial Action watchCancel⁔(/*this*/ ж<stmt> Ꮡst, context.C
                 switch (select(ᐸꟷ(doneᴛ1, ꓸꓸꓸ), ᐸꟷ(finishedᴛ1, ꓸꓸꓸ))) {
                 case 0 when doneᴛ1.ꟷᐳ(out _): {
                     var (ctxCancel, cancel) = context.WithTimeout(context.Background(), watchCancelDialContextTimeout);
-                    var cancelʗ1 = cancel;
-                    defer(() => cancelʗ1(), ref ᒐ);
+                    defer(ᴛ0 => ᴛ0(), cancel, ref ᒐ);
 
-                    _ = Ꮡst.Value.cancel(ctxCancel);
+                    _ = Ꮡst.cancel(ctxCancel);
                     finishedʗ1.ᐸꟷ(new EmptyStruct());
                     break;
                 }

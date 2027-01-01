@@ -355,7 +355,7 @@ internal static error Close⁔(/*this*/ ж<copyin> Ꮡci) {
     }
 
     ᐸꟷ(ci.done);
-    ci.cn.ᏑinProgress.Store(false);
+    ci.cn.inProgress.Store(false);
 
     var errΔ3 = Ꮡci.err(); if (errΔ3 != nil) {
         return errΔ3;

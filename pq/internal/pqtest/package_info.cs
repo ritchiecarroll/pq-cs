@@ -144,23 +144,23 @@ public static partial class pqtest_package
 // the body's frame as the Go method.
 // <MethodForwarders>
 partial class pqtestᴛFake {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string DSN(this Fake f) => pqtest_package.DSN⁔(f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Host(this Fake f) => pqtest_package.Host⁔(f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Port(this Fake f) => pqtest_package.Port⁔(f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Close(this Fake f) => pqtest_package.Close⁔(f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void accept(this Fake f, Action<Fake, net.Conn> fun) => pqtest_package.accept⁔(f, fun);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string DSN(this Fake f) => pqtest_package.DSN⁔(f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string Host(this Fake f) => pqtest_package.Host⁔(f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string Port(this Fake f) => pqtest_package.Port⁔(f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void Close(this Fake f) => pqtest_package.Close⁔(f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void accept(this Fake f, Action<Fake, net.Conn> fun) => pqtest_package.accept⁔(f, fun);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Startup(this Fake f, net.Conn cn, map<@string, @string> @params) => pqtest_package.Startup⁔(f, cn, @params);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (float32, map<@string, @string>, bool) ReadStartup(this Fake f, net.Conn cn) => pqtest_package.ReadStartup⁔(f, cn);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void WriteStartup(this Fake f, net.Conn cn, map<@string, @string> @params) => pqtest_package.WriteStartup⁔(f, cn, @params);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (proto.RequestCode, slice<byte>, bool) ReadMsg(this Fake f, net.Conn cn) => pqtest_package.ReadMsg⁔(f, cn);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (proto.RequestCode, slice<byte>, bool) read(this Fake f, net.Conn cn, bool startup) => pqtest_package.read⁔(f, cn, startup);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void WriteMsg(this Fake f, net.Conn cn, proto.ResponseCode code, @string msg) => pqtest_package.WriteMsg⁔(f, cn, code, msg);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (proto.RequestCode, slice<byte>, bool) ReadMsg(this Fake f, net.Conn cn) => pqtest_package.ReadMsg⁔(f, cn);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (proto.RequestCode, slice<byte>, bool) read(this Fake f, net.Conn cn, bool startup) => pqtest_package.read⁔(f, cn, startup);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void WriteMsg(this Fake f, net.Conn cn, proto.ResponseCode code, @string msg) => pqtest_package.WriteMsg⁔(f, cn, code, msg);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SimpleQuery(this Fake f, net.Conn cn, @string tag, params ꓸꓸꓸany valuesʗp) => pqtest_package.SimpleQuery⁔(f, cn, tag, valuesʗp);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void WriteBackendKeyData(this Fake f, net.Conn cn, nint pid, slice<byte> secretKey) => pqtest_package.WriteBackendKeyData⁔(f, cn, pid, secretKey);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void WriteNegotiateProtocolVersion(this Fake f, net.Conn cn, nint newestMinor, slice<@string> options) => pqtest_package.WriteNegotiateProtocolVersion⁔(f, cn, newestMinor, options);
 }
 partial class pqtestᴛStmt {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static sql.Result MustExec(this ref Stmt s, testing.TB t, params ꓸꓸꓸany argsʗp) => pqtest_package.MustExec⁔(ref s, t, argsʗp);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void MustClose(this ref Stmt s, testing.TB t) => pqtest_package.MustClose⁔(ref s, t);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static sql.Result MustExec(this ref Stmt s, testing.TB t, params ꓸꓸꓸany argsʗp) => pqtest_package.MustExec⁔(ref s, t, argsʗp);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void MustClose(this ref Stmt s, testing.TB t) => pqtest_package.MustClose⁔(ref s, t);
 }
 // </MethodForwarders>

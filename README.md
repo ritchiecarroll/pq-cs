@@ -1,7 +1,7 @@
 # pq-cs
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-935_matched_%2F_1_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/pq-cs/blob/nuget-1.12.3/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/pq-cs/tree/nuget-1.12.3)
-[![Go module](https://img.shields.io/badge/Go_module-@v1.12.3-00ADD8?logo=go)](https://pkg.go.dev/github.com/lib/pq@v1.12.3) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.2)
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-935_matched_%2F_1_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/pq-cs/blob/nuget-1.12.3.1/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.12.3.1-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/pq-cs/tree/nuget-1.12.3.1)
+[![Go module](https://img.shields.io/badge/Go_module-@v1.12.3-00ADD8?logo=go)](https://pkg.go.dev/github.com/lib/pq@v1.12.3) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
 
 [github.com/lib/pq](https://github.com/lib/pq), a PostgreSQL driver for Go's database/sql, converted to C# by
 [go2cs](https://github.com/ritchiecarroll/go2cs) and published on NuGet as
@@ -44,13 +44,16 @@ Console.WriteLine(err == null ? version.Value : err.Error());
 ```
 
 It needs a PostgreSQL server at the address in `sql.Open`, and prints the server's version last. Without a server it
-prints (run on linux-x64 on 2026-12-28, with the converted source):
+prints (run on linux-x64 on 2026-12-31, with the converted source):
 
 ```text
 "my table"
 'it''s'
 dial tcp 127.0.0.1:5432: connect: connection refused
 ```
+
+[How each part of Go looks in C#](https://go2cs.net/ConsumingGoFromCSharp.html): strings, slices, maps, errors,
+pointers, goroutines and channels.
 
 ## If something does not work
 
@@ -60,8 +63,8 @@ issues](https://go2cs.net/KnownIssues.html) lists what is known, with ways aroun
 
 ## What was tested
 
-Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-28,
-with go2cs 1.26.12.2: **935 matched, 1 disclosed**. A disclosed test is one that differs from Go for a known reason,
+Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-31,
+with go2cs 1.26.12.3: **935 matched, 1 disclosed**. A disclosed test is one that differs from Go for a known reason,
 which its proof page gives.
 
 The tests that need a server ran beside PostgreSQL 18.7, with Go and as C#.
@@ -75,8 +78,8 @@ runnable examples are not run. The tests have not been compared on Windows or ma
 |:--|:--|
 | Go module | `github.com/lib/pq` v1.12.3 |
 | Checksum | `h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=` |
-| NuGet package | 1.12.3, from the tag [nuget-1.12.3](https://github.com/ritchiecarroll/pq-cs/tree/nuget-1.12.3) |
-| go2cs | 1.26.12.2 |
+| NuGet package | 1.12.3.1, from the tag [nuget-1.12.3.1](https://github.com/ritchiecarroll/pq-cs/tree/nuget-1.12.3.1) |
+| go2cs | 1.26.12.3 |
 | Go standard library | Go 1.26.12 |
 
 A rebuild of the same Go version adds a fourth, revision part: `1.12.3.N`, where N counts up from 1. The package holds
@@ -98,19 +101,18 @@ each runtime's (linux-arm64, linux-x64, osx-arm64, osx-x64, win-x64).
   string is `@string`. A Go error is a result, not an exception, so check it.
 - It is usually slower than the Go original ([why](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). The
   speed of this package has not been measured.
-- It is compiled against the `go.*` packages of go2cs 1.26.12.2. A later release can need a rebuild of this package.
+- It is compiled against the `go.*` packages of go2cs 1.26.12.3. A later release can need a rebuild of this package.
 - The Go standard library in it is that of Go 1.26.12, without the security fixes that Go released later. Review it
   before any use in production.
 
-[Consuming converted Go from C#](https://go2cs.net/ConsumingGoFromCSharp.html) shows how each part of Go looks in C#,
-and [Limitations](https://go2cs.net/Limitations.html) has the differences in general.
+[Limitations](https://go2cs.net/Limitations.html) has the differences in general.
 
 ## Convert it yourself
 
 You need the .NET 10 SDK and git. The tool brings the Go it works with.
 
 ```
-dotnet tool install -g go2cs --version 1.26.12.2
+dotnet tool install -g go2cs --version 1.26.12.3
 git clone --branch v1.12.3 https://github.com/lib/pq
 cd pq
 go2cs -recurse=nuget . ../pq-converted
@@ -124,6 +126,7 @@ from this repository in small things, such as the first lines of each file, whic
 | Path | What it is |
 |:--|:--|
 | `pq/` | C# generated by go2cs from the Go source, with one project for each Go package. Do not edit it: change the Go module and convert again. |
+| `windows/`, `linux/`, `darwin/` in a package's folder | the C# files that differ by system. A name such as `linux-arm64/` has the files of one processor. The project compiles the common files and those of the system it is built for |
 | `pq/Directory.Build.targets` | written by the nugetgo pack: the assembly's copyright names the upstream holder |
 | `pq/nuget/README.md` | the package's page on nuget.org, as packed |
 | `Directory.Build.props`, `Directory.Build.targets` | the build settings go2cs generated; `GoStdLibVersion` is set here |
@@ -137,17 +140,22 @@ The module sits one directory below the root build files on purpose: `pq/Directo
 
 ```
 cd pq
-dotnet build github.com.lib.pq.csproj -c Release -p:GoStdLibVersion=1.26.12.2
+dotnet build github.com.lib.pq.csproj -c Release -p:GoStdLibVersion=1.26.12.3
 ```
 
-This needs the .NET 10 SDK alone. The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.2`
+This needs the .NET 10 SDK alone. The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.3`
 pins the go2cs standard-library release the package was built against; without it the build takes the newest `1.26.*`.
+
+The build takes the files of the system it runs on. For another system, add for example `-p:GoTargetOS=linux
+-p:GoTargetArch=arm64`. The systems are `windows`, `linux` and `darwin`, which is macOS; the processors are `amd64`
+and `arm64`, and `windows` has `amd64` alone.
 
 ### How it was made
 
-Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `6479066e95`, against the `go.*` packages
-of release 1.26.12.2. Built and packed with the .NET SDK 10.0.405. The module's Go tests were converted and compared
-at the same commit: `github.com/lib/pq` 821 matched, 1 disclosed; `github.com/lib/pq/hstore` 6 matched, 0 disclosed;
+Converted with `go2cs -recurse=nuget`, once for each target (`windows/amd64`, `linux/amd64`, `darwin/amd64`,
+`linux/arm64`, `darwin/arm64`), and joined into one tree, at go2cs commit `9c424c12b6`, against the `go.*` packages of
+release 1.26.12.3. Built and packed with the .NET SDK 10.0.405. The module's Go tests were converted and compared at
+the same commit: `github.com/lib/pq` 821 matched, 1 disclosed; `github.com/lib/pq/hstore` 6 matched, 0 disclosed;
 `github.com/lib/pq/internal/pqsql` 24 matched, 0 disclosed; `github.com/lib/pq/internal/pqtest` 2 matched, 0
 disclosed; `github.com/lib/pq/internal/pqtime` 64 matched, 0 disclosed; `github.com/lib/pq/internal/pqutil` 18
 matched, 0 disclosed. The package ships that report as `VALIDATION.md`.

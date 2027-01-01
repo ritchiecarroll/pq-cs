@@ -138,8 +138,7 @@ internal static (net.Conn, error) Dial⁔(/*this*/ defaultDialer dʗp, @string n
 
 internal static (net.Conn, error) DialTimeout⁔(/*this*/ defaultDialer d, @string network, @string address, time.Duration timeout) { GoFrame ᒐ = default; try {
     var (ctx, cancel) = context.WithTimeout(context.Background(), timeout);
-    var cancelʗ1 = cancel;
-    defer(() => cancelʗ1(), ref ᒐ);
+    defer(ᴛ0 => ᴛ0(), cancel, ref ᒐ);
     return d.DialContext(ctx, network, address);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
@@ -381,7 +380,7 @@ internal static error checkTSA⁔(/*this*/ ж<conn> Ꮡcn, TargetSessionAttrs ts
         throw panic("unreachable");
         break;
     }
-    case {} when tsa == (TargetSessionAttrs)(""u8) || tsa == TargetSessionAttrsAny: {
+    case {} when tsa == ""u8 || tsa == TargetSessionAttrsAny: {
         return default;
     }
     case {} when tsa == TargetSessionAttrsReadWrite || tsa == TargetSessionAttrsReadOnly: {
@@ -450,8 +449,7 @@ internal static (net.Conn, error) dial(context.Context ctx, Dialer d, Config cfg
         {
             var (dctx, ok) = d._<DialerContext>(ᐧ); if (ok) {
                 var (ctxΔ1, cancel) = context.WithTimeout(ctx, cfg.ConnectTimeout);
-                var cancelʗ1 = cancel;
-                defer(() => cancelʗ1(), ref ᒐ);
+                defer(ᴛ0 => ᴛ0(), cancel, ref ᒐ);
                 (conn, err) = dctx.DialContext(ctxΔ1, network, address);
             } else {
                 (conn, err) = d.DialTimeout(network, address, cfg.ConnectTimeout);
@@ -832,7 +830,7 @@ internal static (driver.Stmt, error) Prepare⁔(/*this*/ ж<conn> Ꮡcn, @string
     if (pqsql.StartsWithCopy(q)) {
         var (sΔ1, errΔ2) = Ꮡcn.prepareCopyIn(q);
         if (errΔ2 == nil) {
-            Ꮡcn.ᏑinProgress.Store(true);
+            Ꮡcn.inProgress.Store(true);
         }
         return (sΔ1, Ꮡcn.handleError(errΔ2, q));
     }
@@ -930,7 +928,7 @@ internal static (ж<rows>, error) query⁔(/*this*/ ж<conn> Ꮡcn, @string quer
     var errΔ1 = Ꮡcn.Ꮡerr.get(); if (errΔ1 != nil) {
         return (default, errΔ1);
     }
-    if (!Ꮡcn.ᏑinProgress.CompareAndSwap(false, true)) {
+    if (!Ꮡcn.inProgress.CompareAndSwap(false, true)) {
         return (default, errQueryInProgress);
     }
 
@@ -984,7 +982,7 @@ internal static (driver.Result, error) Exec⁔(/*this*/ ж<conn> Ꮡcn, @string 
     var errΔ1 = Ꮡcn.Ꮡerr.get(); if (errΔ1 != nil) {
         return (default, errΔ1);
     }
-    if (!Ꮡcn.ᏑinProgress.CompareAndSwap(false, true)) {
+    if (!Ꮡcn.inProgress.CompareAndSwap(false, true)) {
         return (default, errQueryInProgress);
     }
 
@@ -1114,7 +1112,7 @@ internal static (proto.ResponseCode, error) recvMessage⁔(/*this*/ ж<conn> Ꮡ
     nint n = (nint)binary.BigEndian.Uint32(x[1..]) - 4;
 
     if (t == proto.ReadyForQuery) {
-        Ꮡcn.ᏑinProgress.Store(false);
+        Ꮡcn.inProgress.Store(false);
     }
 
     if (t == proto.ErrorResponse && (n < 4 || n > proto.MaxErrlen)) {

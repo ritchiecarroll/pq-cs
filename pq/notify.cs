@@ -525,7 +525,7 @@ internal static partial error resync⁔(/*this*/ ж<Listener> Ꮡl, ж<ListenerC
             if (err != nil) {
                 foreach (var _ᴛ1 in notificationChanΔ1) {
                 }
-                doneChanʗ1.ᐸꟷ(cn.Value.Err());
+                doneChanʗ1.ᐸꟷ(cn.Err());
                 return;
             }
         }

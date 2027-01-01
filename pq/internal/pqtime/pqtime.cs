@@ -88,7 +88,7 @@ public static (time.Time, error) Parse(ж<time.Location> currentLocation, @strin
             fracOff = len(str) - fracStart;
         }
         nint fracSec = p.mustAtoi(str, fracStart, fracStart + fracOff);
-        nanoSec = fracSec * (1000000000 / (nint)math.Pow(10D, (float64)fracOff));
+        nanoSec = fracSec * (1000000000 / trunc<nint>(math.Pow(10D, (float64)fracOff)));
 
         remainderIdx += fracOff + 1;
     }

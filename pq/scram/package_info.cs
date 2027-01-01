@@ -127,6 +127,6 @@ partial class scramᴛClient {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error step3(this ref Client c, slice<byte> @in) => scram_package.step3⁔(ref c, @in);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void saltPassword(this ref Client c, slice<byte> salt, nint iterCount) => scram_package.saltPassword⁔(ref c, salt, iterCount);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<byte> clientProof(this ref Client c) => scram_package.clientProof⁔(ref c);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<byte> serverSignature(this ref Client c) => scram_package.serverSignature⁔(ref c);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static slice<byte> serverSignature(this ref Client c) => scram_package.serverSignature⁔(ref c);
 }
 // </MethodForwarders>
